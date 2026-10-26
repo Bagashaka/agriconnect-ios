@@ -27,6 +27,11 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      - name: Validate Info.plist on macOS
+        run: |
+          plutil -lint ios/App/App/Info.plist
+          plutil -convert json -o /dev/null ios/App/App/Info.plist
+          file ios/App/App/Info.plist
       - name: Install CocoaPods dependencies
         working-directory: ios/App
         run: pod install
@@ -42,3 +47,4 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             build
+
