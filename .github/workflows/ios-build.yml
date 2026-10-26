@@ -55,3 +55,16 @@ jobs:
           path: ios/App/build/Build/Products/Debug-iphonesimulator/App.app/
           if-no-files-found: error
           retention-days: 7
+
+      - name: Compile iPhone device app
+        working-directory: ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath device-build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
