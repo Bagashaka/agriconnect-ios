@@ -68,3 +68,18 @@ jobs:
             -derivedDataPath device-build \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Package unsigned iPhone IPA
+        working-directory: ios/App
+        run: |
+          mkdir -p Payload
+          cp -R device-build/Build/Products/Debug-iphoneos/App.app Payload/
+          zip -qry AgriConnect-iPhone-unsigned.ipa Payload
+
+      - name: Upload unsigned iPhone IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: AgriConnect-iPhone-unsigned
+          path: ios/App/AgriConnect-iPhone-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
