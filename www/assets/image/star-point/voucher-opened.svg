@@ -1,0 +1,16 @@
+<svg width="308" height="40" viewBox="0 0 308 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-inside-1_16492_61" fill="white">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 0H300C300 4.41828 303.582 8 308 8V32C303.582 32 300 35.5817 300 40H8C8 35.5817 4.41828 32 0 32V8C4.41828 8 8 4.41828 8 0Z"/>
+</mask>
+<path d="M300 0H301V-1H300V0ZM8 0V-1H7V0H8ZM308 8H309V7H308V8ZM308 32V33H309V32H308ZM300 40V41H301V40H300ZM8 40H7V41H8V40ZM0 32H-1V33H0V32ZM0 8V7H-1V8H0ZM300 -1H8V1H300V-1ZM308 7C304.134 7 301 3.86599 301 0H299C299 4.97056 303.029 9 308 9V7ZM309 32V8H307V32H309ZM301 40C301 36.134 304.134 33 308 33V31C303.029 31 299 35.0294 299 40H301ZM8 41H300V39H8V41ZM0 33C3.86599 33 7 36.134 7 40H9C9 35.0294 4.97056 31 0 31V33ZM-1 8V32H1V8H-1ZM7 0C7 3.86599 3.86599 7 0 7V9C4.97056 9 9 4.97056 9 0H7Z" fill="#F89719" mask="url(#path-1-inside-1_16492_61)"/>
+<line x1="28.25" y1="3" x2="28.25" y2="8" stroke="#F89719" stroke-width="0.5"/>
+<line x1="28.25" y1="10" x2="28.25" y2="15" stroke="#F89719" stroke-width="0.5"/>
+<line x1="28.25" y1="17" x2="28.25" y2="22" stroke="#F89719" stroke-width="0.5"/>
+<line x1="28.25" y1="24" x2="28.25" y2="29" stroke="#F89719" stroke-width="0.5"/>
+<line x1="28.25" y1="31" x2="28.25" y2="36" stroke="#F89719" stroke-width="0.5"/>
+<line x1="280.25" y1="3" x2="280.25" y2="8" stroke="#F89719" stroke-width="0.5"/>
+<line x1="280.25" y1="10" x2="280.25" y2="15" stroke="#F89719" stroke-width="0.5"/>
+<line x1="280.25" y1="17" x2="280.25" y2="22" stroke="#F89719" stroke-width="0.5"/>
+<line x1="280.25" y1="24" x2="280.25" y2="29" stroke="#F89719" stroke-width="0.5"/>
+<line x1="280.25" y1="31" x2="280.25" y2="36" stroke="#F89719" stroke-width="0.5"/>
+</svg>

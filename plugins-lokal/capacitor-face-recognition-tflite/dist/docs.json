@@ -1,0 +1,109 @@
+{
+  "api": {
+    "name": "FaceRecognitionPlugin",
+    "slug": "facerecognitionplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "extractFaceFeature",
+        "signature": "(options: { imageBase64: string; }) => Promise<{ embedding: number[]; }>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ imageBase64: string; }"
+          }
+        ],
+        "returns": "Promise<{ embedding: number[]; }>",
+        "tags": [],
+        "docs": "Sends base64 image to Native, returning an array of numbers (embeddings)",
+        "complexTypes": [],
+        "slug": "extractfacefeature"
+      },
+      {
+        "name": "compareFaces",
+        "signature": "(options: { vector1: number[]; vector2: number[]; }) => Promise<{ isMatch: boolean; score: number; similarityPercentage: number; }>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ vector1: number[]; vector2: number[]; }"
+          }
+        ],
+        "returns": "Promise<{ isMatch: boolean; score: number; similarityPercentage: number; }>",
+        "tags": [],
+        "docs": "Compares two face embeddings using Cosine Similarity.\nReturns isMatch (0.75 threshold), cosine score, and similarity percentage.",
+        "complexTypes": [],
+        "slug": "comparefaces"
+      },
+      {
+        "name": "checkLiveness",
+        "signature": "(options: { imageBase64: string; }) => Promise<{ isLive: boolean; score: number; confidence: 'HIGH' | 'MEDIUM' | 'LOW'; }>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ imageBase64: string; }"
+          }
+        ],
+        "returns": "Promise<{ isLive: boolean; score: number; confidence: 'HIGH' | 'MEDIUM' | 'LOW'; }>",
+        "tags": [
+          {
+            "name": "param",
+            "text": "options.imageBase64 - Image in Base64 format"
+          },
+          {
+            "name": "returns",
+            "text": "isLive - true if real face, false if spoofing detected"
+          },
+          {
+            "name": "returns",
+            "text": "score  - Liveness score between 0.0 (spoof) and 1.0 (live)"
+          },
+          {
+            "name": "returns",
+            "text": "confidence - \"HIGH\" (>0.85 or <0.15), \"MEDIUM\" (0.6–0.85 or 0.15–0.4), \"LOW\" (0.4–0.6)"
+          }
+        ],
+        "docs": "Checks if the face in the image is a real (live) face or a spoof\n(printed photo, phone screen, video, mask).\n\nImplementation: Multi-Scale MiniFASNet — inference twice (1.0x and 2.7x scales),\nresults are averaged. Threshold 0.75.",
+        "complexTypes": [],
+        "slug": "checkliveness"
+      },
+      {
+        "name": "detectFaces",
+        "signature": "(options: { imageBase64: string; }) => Promise<{ count: number; faces: { x: number; y: number; width: number; height: number; headEulerAngleY: number; headEulerAngleZ: number; leftEyeOpenProbability: number | null; rightEyeOpenProbability: number | null; }[]; }>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ imageBase64: string; }"
+          }
+        ],
+        "returns": "Promise<{ count: number; faces: { x: number; y: number; width: number; height: number; headEulerAngleY: number; headEulerAngleZ: number; leftEyeOpenProbability: number | null; rightEyeOpenProbability: number | null; }[]; }>",
+        "tags": [
+          {
+            "name": "param",
+            "text": "options.imageBase64 - Image in Base64 format"
+          },
+          {
+            "name": "returns",
+            "text": "count - Number of detected faces"
+          },
+          {
+            "name": "returns",
+            "text": "faces - Array of data for each face"
+          }
+        ],
+        "docs": "Detects all faces in the image without performing recognition.\nUseful for early validation and blink challenge in JS layer.\n\niOS: uses VNDetectFaceLandmarksRequest for eye landmarks (EAR-based).\nAndroid: uses ML Kit with CLASSIFICATION_MODE_ALL.",
+        "complexTypes": [],
+        "slug": "detectfaces"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

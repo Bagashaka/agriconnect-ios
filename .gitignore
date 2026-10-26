@@ -1,0 +1,30 @@
+﻿node_modules/
+ios/App/Pods/
+ios/App/build/
+ios/App/DerivedData/
+.DS_Store
+*.log
+*.ipa
+*.xcarchive
+*.p12
+*.mobileprovision
+.env
+.env.*
+
+# File cadangan dan laporan pemeriksaan lokal
+*.backup
+*.backup.*
+*.sebelum-plugin-wajah.backup
+audit-report.json
+pemeriksaan-plugin-wajah/
+plugin-audit/
+dev-tools/
+
+# Kredensial dan file konfigurasi lokal
+*.key
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
