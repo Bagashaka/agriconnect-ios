@@ -1,17 +1,17 @@
-{
-  "appId": "com.git.agriconnect.ios",
-  "appName": "AgriConnect HRIS",
-  "webDir": "www",
-  "ios": {
-    "contentInset": "automatic"
-  },
-  "plugins": {
-    "PushNotifications": {
-      "presentationOptions": [
-        "sound",
-        "alert",
-        "badge"
-      ]
-    }
-  }
+﻿{
+    "appId":  "com.git.agriconnect.ios",
+    "appName":  "AgriConnect HRIS",
+    "webDir":  "www",
+    "ios":  {
+                "contentInset":  "never"
+            },
+    "plugins":  {
+                    "PushNotifications":  {
+                                              "presentationOptions":  [
+                                                                          "sound",
+                                                                          "alert",
+                                                                          "badge"
+                                                                      ]
+                                          }
+                }
 }
